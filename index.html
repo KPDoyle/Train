@@ -238,5 +238,5 @@ function moveJoystick(event){if(event.pointerId!==joystickPointer)return;const r
 joystick.addEventListener('pointerdown',event=>{joystickPointer=event.pointerId;joystick.setPointerCapture(event.pointerId);moveJoystick(event)});joystick.addEventListener('pointermove',moveJoystick);
 function releaseJoystick(event){if(event.pointerId!==joystickPointer)return;joystickPointer=null;knob.style.transform='translate(0,0)'}
 joystick.addEventListener('pointerup',releaseJoystick);joystick.addEventListener('pointercancel',releaseJoystick);
-window.railway3D=true;window.railwayState=()=>({theme,running,speed,snow,follow,reset:resetVersion});
+window.railway3D=false;window.railwayState=()=>({theme,running,speed,snow,follow,reset:resetVersion});
 </script><script type="module" src="./railway3d.js"></script></body></html>
