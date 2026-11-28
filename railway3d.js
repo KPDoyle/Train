@@ -38,8 +38,8 @@ g.setAttribute('color',new THREE.Float32BufferAttribute(shades,3));
 mesh(root,g,alpineRock,x,-.13,z,false)}
 for(let i=0;i<12;i++)hill(-125+i*24,-91-R(0,18),R(21,38),R(24,40),R(18,43));for(let i=0;i<7;i++)hill(-100+i*34,-62,R(16,23),R(12,20),R(4,12));
 const trees=[];function tree(x,z,s,decorated=false){let h=s*R(5.2,7.3);trees.push({x,z,h,s,decorated})}
-for(let i=0;i<260;i++){let x=R(-105,105),z=R(-88,-36);tree(x,z,R(.65,1.65))}for(let i=0;i<105;i++){let x=R(-87,87),z=R(-36,48);if(Math.abs(x)>55||z>34)tree(x,z,R(.7,1.45))}
-for(let [x,z,s] of [[-33,-12,1.45],[5,-18,1.8],[30,-15,1.3],[-48,18,1.35],[38,24,1.1]])tree(x,z,s,true);
+for(let i=0;i<260;i++){let x=R(-105,105),z=R(-88,-49);tree(x,z,R(.65,1.65))}for(let i=0;i<105;i++){let x=R(-87,87),z=R(-36,48);if(Math.abs(x)>55||z>34)tree(x,z,R(.7,1.45))}
+for(let [x,z,s] of [[-25,-6,1.45],[4,-7,1.8],[24,-8,1.3],[-54,21,1.35],[38,24,1.1]])tree(x,z,s,true);
 const dummy=new THREE.Object3D();function inst(p,g,m,rows){const o=new THREE.InstancedMesh(g,m,rows.length);rows.forEach((r,i)=>{dummy.position.set(...r.p);dummy.rotation.set(...(r.r||[0,0,0]));dummy.scale.set(...(r.s||[1,1,1]));dummy.updateMatrix();o.setMatrixAt(i,dummy.matrix)});o.castShadow=true;o.receiveShadow=true;p.add(o);return o}
 let trunks=[],fol=[],caps=[];const bulbs=[];for(let t of trees){trunks.push({p:[t.x,t.h*.24,t.z],s:[t.s*.25,t.h*.48,t.s*.25]});for(let k=0;k<5;k++){let h=t.h*(.36+k*.145),r=t.h*(.24-k*.035);fol.push({p:[t.x,h,t.z],s:[r,t.h*.41,r],r:[0,R(0,6),0]});caps.push({p:[t.x,h+t.h*.045,t.z],s:[r*.85,t.h*.33,r*.85],r:[0,R(0,6),0]})}if(t.decorated){for(let i=0;i<38;i++){let h=t.h*(.22+i/50),a=i*2.4,r=t.h*.23*(1-h/t.h);bulbs.push({p:[t.x+Math.cos(a)*r,h,t.z+Math.sin(a)*r],c:i%3})}ball(root,.25,brass,t.x,t.h*1.02,t.z)}}
 inst(root,geo('CylinderGeometry',[.55,.8,1,7]),bark,trunks);inst(root,geo('ConeGeometry',[1,1,10]),pine,fol);inst(root,geo('ConeGeometry',[1,1,10]),snowCap,caps);
@@ -59,7 +59,7 @@ for(const side of [-1,1])for(let i=0;i<Math.floor(d*3);i++){
 inst(p,geo('ConeGeometry',[1,1,5]),snowCap,icicles);
 return p}
 let villageIndex=0;
-for(let [x,z,w,d,h,a] of [[-36,-21,5,4,4.8,.07],[-28,-24,6,4.6,4.7,-.1],[-17,-22,5.7,4.8,5.6,.1],[-7,-27,5.2,4.3,4.9,0],[12,-24,6.6,5,5.4,-.12],[23,-22,5.2,4,4.6,.12],[33,-26,6,5,5.5,-.15],[-36,6,5.2,4.8,4.8,.1],[31,5,5,4.4,4.5,-.2]]){
+for(let [x,z,w,d,h,a] of [[-36,-30,5,4,4.8,.07],[-26,-32,6,4.6,4.7,-.1],[-16,-34,5.7,4.8,5.6,.1],[-7,-35,5.2,4.3,4.9,0],[10,-35,6.6,5,5.4,-.12],[21,-33,5.2,4,4.6,.12],[32,-31,6,5,5.5,-.15],[-27,2,5.2,4.8,4.8,.1],[27,2,5,4.4,4.5,-.2]]){
   const cottage=building(x,z,w,d,h,a);
   if(villageIndex%2===0){
     const texture=new THREE.CanvasTexture(Frosthaven.fronts[(villageIndex/2)%4]);
@@ -71,14 +71,14 @@ for(let [x,z,w,d,h,a] of [[-36,-21,5,4,4.8,.07],[-28,-24,6,4.6,4.7,-.1],[-17,-22
   villageIndex++;
 }
 
-const church=building(0,-31,7,9,6);box(church,2.8,9,2.8,stone,0,4.5,3.3);let sp=cyl(church,0,2.1,5.6,roof,0,11.8,3.3,4);sp.rotation.y=Math.PI/4;box(church,.12,1.3,.12,brass,0,15,3.3);box(church,.8,.12,.12,brass,0,15.2,3.3);let clock=cyl(church,.9,.9,.15,cream,0,7.3,4.78,32);clock.rotation.x=Math.PI/2;box(church,.05,.6,.06,iron,0,7.57,4.89);let hand=box(church,.48,.05,.06,iron,.2,7.3,4.89);hand.rotation.z=-.2;
-const station=building(-4,11.3,16,5.5,4.6,0,true);box(root,23,.35,4.9,stone,-4,.03,15.6);box(root,23,.08,4.9,snowCap,-4,.25,15.6);
+const church=building(1,-40,7,9,6);box(church,2.8,9,2.8,stone,0,4.5,3.3);let sp=cyl(church,0,2.1,5.6,roof,0,11.8,3.3,4);sp.rotation.y=Math.PI/4;box(church,.12,1.3,.12,brass,0,15,3.3);box(church,.8,.12,.12,brass,0,15.2,3.3);let clock=cyl(church,.9,.9,.15,cream,0,7.3,4.78,32);clock.rotation.x=Math.PI/2;box(church,.05,.6,.06,iron,0,7.57,4.89);let hand=box(church,.48,.05,.06,iron,.2,7.3,4.89);hand.rotation.z=-.2;
+const station=building(-4,9.6,16,5.5,4.6,0,true);box(root,23,.35,4.9,stone,-4,.03,13.9);box(root,23,.08,4.9,snowCap,-4,.25,13.9);
 function lamp(x,z){let p=group(root,x,0,z);cyl(p,.07,.12,2.7,iron,0,1.35,0,10);box(p,.41,.47,.41,glass,0,2.82,0);for(let a of [-1,1])for(let b of [-1,1])box(p,.045,.55,.045,iron,a*.22,2.82,b*.22);let top=cyl(p,0,.36,.32,iron,0,3.2,0,4);top.rotation.y=Math.PI/4;ball(p,.09,brass,0,3.39,0)}
-for(let i=0;i<8;i++)lamp(-14+i*3,17.5);for(let i=0;i<12;i++)lamp(-39+i*7,-15);const pool=new THREE.PointLight(0xffb45e,25,28,2);pool.position.set(-4,5,16);scene.add(pool);const villageLight=new THREE.PointLight(0xffbd6b,33,32,2);villageLight.position.set(4,6,-22);scene.add(villageLight);
+for(let i=0;i<8;i++)lamp(-14+i*3,15.8);for(let i=0;i<12;i++)lamp(-38+i*7,-28.3);const pool=new THREE.PointLight(0xffb45e,25,28,2);pool.position.set(-4,5,16);scene.add(pool);const villageLight=new THREE.PointLight(0xffbd6b,33,32,2);villageLight.position.set(4,6,-30);scene.add(villageLight);
 const ice=mat(0x7496a8,.23,.35);let pond=mesh(root,geo('CircleGeometry',[1,64]),ice,29,.015,30,false);pond.rotation.x=-Math.PI/2;pond.scale.set(13,7,1);
 for(let i=0;i<9;i++){let p=group(root,R(21,36),.04,R(27,33));p.rotation.y=R(0,6);let clothes=mat([0x783337,0x263f4c,0x506147,0x94734b][i%4],.9);cyl(p,.21,.3,.75,clothes,0,.7,0,9);ball(p,.18,cream,0,1.28,0);ball(p,.19,clothes,0,1.43,0);for(let sign of [-1,1]){beam(p,V(sign*.16,.96,0),V(sign*.43,.7,.08),.07,clothes);beam(p,V(sign*.13,.46,0),V(sign*.25,.14,.15),.08,iron)}}
-for(let i=0;i<9;i++){let x=-13+i*2.5,z=16.1;let p=group(root,x,.27,z);let cloth=mat([0x88434a,0x40515e,0x7b6946,0x405949][i%4]);cyl(p,.22,.33,.86,cloth,0,.77,0,10);ball(p,.18,cream,0,1.4,0);ball(p,.20,cloth,0,1.53,0);for(let s of [-1,1]){beam(p,V(s*.19,1,0),V(s*.3,.65,0),.075,cloth);beam(p,V(s*.13,.42,0),V(s*.13,.08,.04),.09,iron)}}
-for(let i=0;i<12;i++){let x=-44+i*7.7,z=-11;box(root,.11,.86,.11,wood,x,.43,z);box(root,.18,.08,.18,snowCap,x,.91,z);if(i<11){box(root,7.7,.09,.08,wood,x+3.85,.62,z);box(root,7.7,.09,.08,wood,x+3.85,.3,z)}}
+for(let i=0;i<9;i++){let x=-13+i*2.5,z=14.4;let p=group(root,x,.27,z);let cloth=mat([0x88434a,0x40515e,0x7b6946,0x405949][i%4]);cyl(p,.22,.33,.86,cloth,0,.77,0,10);ball(p,.18,cream,0,1.4,0);ball(p,.20,cloth,0,1.53,0);for(let s of [-1,1]){beam(p,V(s*.19,1,0),V(s*.3,.65,0),.075,cloth);beam(p,V(s*.13,.42,0),V(s*.13,.08,.04),.09,iron)}}
+for(let i=0;i<12;i++){let x=-22+i*4,z=-9.8;box(root,.11,.86,.11,wood,x,.43,z);box(root,.18,.08,.18,snowCap,x,.91,z);if(i<11){box(root,4,.09,.08,wood,x+2,.62,z);box(root,4,.09,.08,wood,x+2,.3,z)}}
 function track(rx,rz){let pts=[];for(let i=0;i<48;i++){let a=i*Math.PI*2/48;pts.push(V(rx*Math.cos(a),.18,rz*Math.sin(a)))}const curve=new THREE.CatmullRomCurve3(pts,true,'centripetal');curve.arcLengthDivisions=1600;curve.updateArcLengths();const len=curve.getLength(),rows=[],ballast=[],rails=[[],[]];for(let i=0;i<Math.ceil(len/.39);i++){let u=i/Math.ceil(len/.39),p=curve.getPointAt(u),t=curve.getTangentAt(u),a=Math.atan2(t.x,t.z);rows.push({p:[p.x,.19,p.z],r:[0,a,0]});ballast.push({p:[p.x,.065,p.z],r:[0,a,0]})}
 inst(root,geo('BoxGeometry',[1.66,.12,.17]),wood,rows);inst(root,geo('BoxGeometry',[2.10,.11,.43]),mat(0x777c7e,.95),ballast);for(let i=0;i<=520;i++){let u=(i%520)/520,p=curve.getPointAt(u),t=curve.getTangentAt(u),n=V(t.z,0,-t.x);for(let j=0;j<2;j++)rails[j].push(p.clone().addScaledVector(n,(j?1:-1)*.57).setY(.34))}for(let a of rails){let cr=new THREE.CatmullRomCurve3(a.slice(0,-1),true,'centripetal');mesh(root,new THREE.TubeGeometry(cr,720,.049,5,true),steel)}return {curve,len}}
 const routes=[track(48,25),track(42,20)];
@@ -87,11 +87,11 @@ let stones=[],clips=[],drifts=[];for(let route of routes){for(let i=0;i<Math.cei
 inst(root,geo('DodecahedronGeometry',[1,0]),mat(0x687078,.96),stones);inst(root,geo('BoxGeometry',[.16,.06,.13]),iron,clips);inst(root,geo('SphereGeometry',[1,8,6]),snowCap,drifts);
 const signalGreen=mat(0x63ff92,.4,0,{emissive:0x39ff76,emissiveIntensity:3}),signalRed=mat(0xc83d38,.5,0,{emissive:0xe12820,emissiveIntensity:2});
 function signal(x,z,angle){let p=group(root,x,0,z);p.rotation.y=angle;box(p,.64,.15,.62,stone,0,.08,0);cyl(p,.07,.10,3.6,iron,0,1.8,0,8);box(p,.44,.92,.24,black,0,3.32,0);boiler(p,.14,.10,signalRed,0,3.55,.16);boiler(p,.14,.10,signalGreen,0,3.09,.16);for(let y=.45;y<2.8;y+=.23)box(p,.34,.035,.04,steel,0,y,-.18);box(p,.82,.12,.25,red,.36,2.7,0);box(p,.12,.12,.26,cream,.53,2.7,0)}
-for(let [x,z,a] of [[-18,27,0],[17,17,Math.PI],[-46,-9,Math.PI/2],[43,10,-Math.PI/2]])signal(x,z,a);
+for(let [x,z,a] of [[-18,27,0],[17,14,Math.PI],[-50,-9,Math.PI/2],[49,10,-Math.PI/2]])signal(x,z,a);
 function bench(x,z){let p=group(root,x,.29,z);for(let i=0;i<4;i++){box(p,1.5,.075,.11,wood,0,.54,-.18+i*.12);box(p,1.5,.12,.055,wood,0,.78+i*.13,-.24)}for(let x of [-.56,.56]){box(p,.09,.55,.30,iron,x,.28,0);box(p,.09,.65,.08,iron,x,.78,-.24)}}
-for(let x of [-11,-4,3])bench(x,14.9);
-for(let i=0;i<8;i++){let x=-15+i*.47,z=16.9;box(root,.36,.38,.33,wood,x,.44,z);box(root,.38,.04,.35,cream,x,.66,z);box(root,.04,.40,.35,red,x,.44,z)}
-let polePoints=[];for(let i=0;i<12;i++){let x=-43+i*7.8,z=-11.8,p=group(root,x,0,z);cyl(p,.10,.17,4.5,wood,0,2.25,0,9);box(p,1.42,.10,.11,wood,0,4.22,0);for(let side of [-1,1]){cyl(p,.10,.10,.16,cream,side*.55,4.35,0,12)}polePoints.push(V(x,4.43,z))}
+for(let x of [-11,-4,3])bench(x,13.2);
+for(let i=0;i<8;i++){let x=-15+i*.47,z=15.2;box(root,.36,.38,.33,wood,x,.44,z);box(root,.38,.04,.35,cream,x,.66,z);box(root,.04,.40,.35,red,x,.44,z)}
+let polePoints=[];for(let i=0;i<12;i++){let x=-22+i*4,z=-10.5,p=group(root,x,0,z);cyl(p,.10,.17,4.5,wood,0,2.25,0,9);box(p,1.42,.10,.11,wood,0,4.22,0);for(let side of [-1,1]){cyl(p,.10,.10,.16,cream,side*.55,4.35,0,12)}polePoints.push(V(x,4.43,z))}
 for(let i=0;i<polePoints.length-1;i++)for(let side of [-1,1]){let a=polePoints[i].clone().add(V(side*.55,0,0)),b=polePoints[i+1].clone().add(V(side*.55,0,0));tube(root,[a,a.clone().lerp(b,.5).add(V(0,-.39,0)),b],.014,iron)}
 // Christmas market stalls in the village square, awnings, crates and garlands.
 for(let i=0;i<5;i++){let p=group(root,-12+i*5.3,0,-12.2);box(p,2.7,.13,2.0,wood,0,.12,0);box(p,2.7,.83,.2,wood,0,.61,.93);box(p,2.8,.12,.48,wood,0,1.07,.8);for(let a of [-1,1])for(let b of [-1,1])box(p,.12,2.2,.12,wood,a*1.28,1.1,b*.88);for(let j=0;j<8;j++){let top=box(p,.37,.12,2.45,j%2?red:cream,-1.29+j*.37,2.18,0);top.rotation.x=.12}box(p,2.9,.06,2.45,snowCap,0,2.28,0);for(let j=0;j<7;j++)ball(p,.07,festive[j%3],-1.22+j*.4,2.05,1.1,8);for(let j=0;j<5;j++){box(p,.22,.22,.22,j%2?green:red,-.96+j*.45,1.23,.79);box(p,.04,.23,.23,brass,-.96+j*.45,1.23,.79)}}
