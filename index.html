@@ -74,7 +74,7 @@ footer { padding-bottom: max(12px, env(safe-area-inset-bottom)) !important; }
 <script>
 'use strict';
 const c=document.getElementById('world'),ctx=c.getContext('2d'),bg=document.createElement('canvas'),g=bg.getContext('2d'),W=1800,H=900;bg.width=W;bg.height=H;
-const $=id=>document.getElementById(id), TAU=Math.PI*2;let resetVersion=0;let theme='day',running=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=.6,snow=.7,follow=false,viewX=0,fallbackZoom=1,fallbackPanX=0,fallbackPanY=0,t=0,last=0,p1=320,p2=1540,particles=[],smoke=[],lights=[],seed=42;
+const $=id=>document.getElementById(id), TAU=Math.PI*2;let resetVersion=0;let theme='night',running=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=.6,snow=.7,follow=false,viewX=0,fallbackZoom=1,fallbackPanX=0,fallbackPanY=0,t=0,last=0,p1=320,p2=1540,particles=[],smoke=[],lights=[],seed=42;
 const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};const mix=(a,b,f)=>a+(b-a)*f;
 function rect(o,x,y,w,h,color){o.fillStyle=color;o.fillRect(x,y,w,h)}
 function poly(o,pts,fill,stroke,width=1){o.beginPath();pts.forEach(([x,y],i)=>i?o.lineTo(x,y):o.moveTo(x,y));o.closePath();if(fill){o.fillStyle=fill;o.fill()}if(stroke){o.strokeStyle=stroke;o.lineWidth=width;o.stroke()}}
