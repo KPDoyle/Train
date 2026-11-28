@@ -44,6 +44,9 @@ const dummy=new THREE.Object3D();function inst(p,g,m,rows){const o=new THREE.Ins
 let trunks=[],fol=[],caps=[];const bulbs=[];for(let t of trees){trunks.push({p:[t.x,t.h*.24,t.z],s:[t.s*.25,t.h*.48,t.s*.25]});for(let k=0;k<5;k++){let h=t.h*(.36+k*.145),r=t.h*(.24-k*.035);fol.push({p:[t.x,h,t.z],s:[r,t.h*.41,r],r:[0,R(0,6),0]});caps.push({p:[t.x,h+t.h*.045,t.z],s:[r*.85,t.h*.33,r*.85],r:[0,R(0,6),0]})}if(t.decorated){for(let i=0;i<38;i++){let h=t.h*(.22+i/50),a=i*2.4,r=t.h*.23*(1-h/t.h);bulbs.push({p:[t.x+Math.cos(a)*r,h,t.z+Math.sin(a)*r],c:i%3})}ball(root,.25,brass,t.x,t.h*1.02,t.z)}}
 inst(root,geo('CylinderGeometry',[.55,.8,1,7]),bark,trunks);inst(root,geo('ConeGeometry',[1,1,10]),pine,fol);inst(root,geo('ConeGeometry',[1,1,10]),snowCap,caps);
 const festive=[mat(0xffce65,.3,0,{emissive:0xffa525,emissiveIntensity:3}),mat(0xff5148,.3,0,{emissive:0xff342e,emissiveIntensity:3}),mat(0x7dd9db,.3,0,{emissive:0x57d9ef,emissiveIntensity:3})];for(let i=0;i<3;i++)inst(root,geo('SphereGeometry',[.09,8,6]),festive[i],bulbs.filter(b=>b.c===i));
+const jewelColours=[0xff303b,0xff9226,0xffe234,0x60ff43,0x17ebce,0x18baff,0x7952ff,0xff39bc,0xffdae8];
+const jewelMaterials=jewelColours.map(colour=>new THREE.MeshBasicMaterial({color:colour,toneMapped:false}));
+const jewelRows=jewelColours.map(()=>[]);
 function building(x,z,w,d,h,angle=0,isStation=false){let p=group(root,x,0,z);p.rotation.y=angle;box(p,w,h,d,stone,0,h/2,0);box(p,w+.22,.2,d+.22,snowCap,0,.1,0);let rise=w*.37;const sh=new THREE.Shape();sh.moveTo(-w/2-.35,0);sh.lineTo(0,rise);sh.lineTo(w/2+.35,0);sh.closePath();let g=new THREE.ExtrudeGeometry(sh,{depth:d+.65,bevelEnabled:false});g.translate(0,0,-d/2-.325);mesh(p,g,roof,0,h,0);const slope=Math.sqrt((w/2+.45)**2+rise**2);for(let side of [-1,1]){let a=box(p,slope,.17,d+.9,snowCap,side*(w/4+.18),h+rise*.5+.12,0);a.rotation.z=side*-Math.atan2(rise,w/2+.35)}
 box(p,.68,1.9,.65,stone,w*.28,h+rise*.55,-d*.26);box(p,.85,.14,.82,snowCap,w*.28,h+rise*.55+.96,-d*.26);
 function windowAt(xx,yy,zz,ww,hh){box(p,ww+.18,hh+.18,.12,wood,xx,yy,zz);box(p,ww,hh,.13,glass,xx,yy,zz+.05);box(p,.07,hh,.16,wood,xx,yy,zz+.15);box(p,ww,.07,.16,wood,xx,yy,zz+.15);box(p,ww+.25,.10,.28,snowCap,xx,yy-hh/2-.08,zz+.12)}
@@ -75,7 +78,20 @@ box(p,.8,1.75,.13,green,0,.875,d/2+.08);box(p,.95,.12,.35,snowCap,0,.06,d/2+.18)
 
 if(isStation){box(p,w+1,.13,2.25,roof,0,h*.48,d/2+1.05);box(p,w+1,.11,2.25,snowCap,0,h*.48+.11,d/2+1.05);for(let i=-2;i<=2;i++)cyl(p,.08,.11,h*.48,iron,i*w*.22,h*.24,d/2+1.92,8);let c=document.createElement('canvas');c.width=512;c.height=128;let a=c.getContext('2d');a.fillStyle='#1c3931';a.fillRect(0,0,512,128);a.strokeStyle='#d5bd83';a.lineWidth=5;a.strokeRect(5,5,502,118);a.fillStyle='#f2ddad';a.font='bold 48px Georgia';a.textAlign='center';a.fillText('FROSTHAVEN',256,79);let t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;box(p,5.1,1.25,.12,mat(0xffffff,.7,0,{map:t}),0,h*.82,d/2+.12)}
 // Icicles collect beneath both overhanging eaves.
-const icicles=[];
+// Place strings under the eaves on all four sides and across both gables.
+ const strand=(ax,ay,az,bx,by,bz,sag)=>{
+   const n=Math.ceil(Math.hypot(bx-ax,by-ay,bz-az)/.30);
+   for(let i=0;i<=n;i++){const u=i/n,lx=ax+(bx-ax)*u,lz=az+(bz-az)*u;
+     jewelRows[i%jewelRows.length].push({p:[x+lx*Math.cos(angle)+lz*Math.sin(angle),ay+(by-ay)*u-4*sag*u*(1-u),z-lx*Math.sin(angle)+lz*Math.cos(angle)]});
+   }
+ };
+ for(const side of [-1,1]){
+   const edge=side*(w/2+.46),end=side*(d/2+.50);
+   strand(edge,h,-d/2,edge,h,d/2,.23);
+   strand(-w/2,h,end,0,h+rise+.14,end,0);strand(0,h+rise+.14,end,w/2,h,end,0);
+   strand(-w/2,h*.56,end,w/2,h*.56,end,.27);
+ }
+ const icicles=[];
 for(const side of [-1,1])for(let i=0;i<Math.floor(d*3);i++){
   const length=.12+.30*(.5+.5*Math.sin(i*7.61+w*2+side));
   icicles.push({p:[side*(w/2+.37),h-length/2,-d/2+i/3],r:[Math.PI,0,0],s:[.045,length,.045]});
@@ -103,6 +119,7 @@ const churchSignMaterial=mat(0xffffff,.58,0,{map:churchSignTexture});
 box(church,2.18,.56,.13,wood,0,3.65,4.73);
 mesh(church,geo('PlaneGeometry',[2.05,.43]),churchSignMaterial,0,3.65,4.805,false);let sp=cyl(church,0,2.1,5.6,roof,0,11.8,3.3,4);sp.rotation.y=Math.PI/4;box(church,.12,1.3,.12,brass,0,15,3.3);box(church,.8,.12,.12,brass,0,15.2,3.3);let clock=cyl(church,.9,.9,.15,cream,0,7.3,4.78,32);clock.rotation.x=Math.PI/2;box(church,.05,.6,.06,iron,0,7.57,4.89);let hand=box(church,.48,.05,.06,iron,.2,7.3,4.89);hand.rotation.z=-.2;
 const station=building(-4,9.6,16,5.5,4.6,0,true);box(root,23,.35,4.9,stone,-4,.03,13.9);box(root,23,.08,4.9,snowCap,-4,.25,13.9);
+jewelRows.forEach((rows,i)=>inst(root,geo('SphereGeometry',[.105,8,6]),jewelMaterials[i],rows));
 function lamp(x,z){let p=group(root,x,0,z);cyl(p,.07,.12,2.7,iron,0,1.35,0,10);box(p,.41,.47,.41,glass,0,2.82,0);for(let a of [-1,1])for(let b of [-1,1])box(p,.045,.55,.045,iron,a*.22,2.82,b*.22);let top=cyl(p,0,.36,.32,iron,0,3.2,0,4);top.rotation.y=Math.PI/4;ball(p,.09,brass,0,3.39,0)}
 for(let i=0;i<8;i++)lamp(-14+i*3,15.8);for(let i=0;i<12;i++)lamp(-38+i*7,-28.3);const pool=new THREE.PointLight(0xffb45e,25,28,2);pool.position.set(-4,5,16);scene.add(pool);const villageLight=new THREE.PointLight(0xffbd6b,33,32,2);villageLight.position.set(4,6,-30);scene.add(villageLight);
 const ice=mat(0x7496a8,.23,.35);let pond=mesh(root,geo('CircleGeometry',[1,64]),ice,29,.015,30,false);pond.rotation.x=-Math.PI/2;pond.scale.set(13,7,1);
@@ -196,7 +213,7 @@ const up=e=>{pointers.delete(e.pointerId);if(!pointers.size)view.style.cursor='g
 function fallback(error){console.warn('3D renderer unavailable; switching to 2D',error);window.railway3D=false;window.railwayZoom=null;view.style.display='none';badge.style.display='none';old.style.display='block';window.dispatchEvent(new Event('resize'))}
 view.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback('WebGL context lost')});
 function lighting(theme){const day=theme==='day',dusk=theme==='dusk';sky.material.uniforms.top.value.set(day?0x6f9cbf:dusk?0x302d52:0x071326);sky.material.uniforms.horizon.value.set(day?0xd8e8ef:dusk?0xd69b8b:0x6b849f);scene.fog.color.set(day?0xc1d7e0:dusk?0xb28e93:0x667c96);ambient.intensity=day?2.0:dusk?1.35:.88;sun.intensity=day?3.2:dusk?1.8:.95;sun.color.set(day?0xfff2db:dusk?0xffba8b:0xc5d8ff);fill.intensity=day?.75:.45;moon.visible=!day;stars.visible=!day;glass.emissiveIntensity=day?.6:2.2;pool.intensity=day?0:32;villageLight.intensity=day?0:40;renderer.toneMappingExposure=day?1.15:1.25;for(let tr of trains)tr.cars[0].head.intensity=day?0:22}
-function tick(now){let dt=Math.min(.05,(now-last)/1000);last=now;let st=window.railwayState();if(st.theme!==lastTheme){lastTheme=st.theme;lighting(lastTheme)}if(st.reset!==lastReset){lastReset=st.reset;trains[0].u=.19;trains[1].u=.73;orbit=-1.13;wideDist=126;followDist=20;elev=.30;wheelAngle=0;for(let a of puffs){a.age=10;a.p.visible=false}}
+function tick(now){let dt=Math.min(.05,(now-last)/1000);last=now;let st=window.railwayState();jewelMaterials.forEach((material,i)=>material.color.setHex(jewelColours[i]).multiplyScalar(.72+.28*Math.sin((st.running?now*.003:0)+i*1.47)));if(st.theme!==lastTheme){lastTheme=st.theme;lighting(lastTheme)}if(st.reset!==lastReset){lastReset=st.reset;trains[0].u=.19;trains[1].u=.73;orbit=-1.13;wideDist=126;followDist=20;elev=.30;wheelAngle=0;for(let a of puffs){a.age=10;a.p.visible=false}}
 if(st.follow!==lastMode){lastMode=st.follow;orbit=st.follow?-1.13:.67;elev=st.follow?.30:.52}if(st.running){wheelAngle+=dt*st.speed*14;emitClock+=dt;for(let tr of trains)tr.u=(tr.u+tr.dir*dt*st.speed*13/tr.route.len+1)%1;if(emitClock>.12&&st.speed>.02){emitClock=0;for(let tr of trains)emit(tr)}for(let a of puffs){if(a.age>=4)continue;a.age+=dt;a.p.position.addScaledVector(a.v,dt);a.p.position.x+=dt*.36;let size=.45+a.age*.85;a.p.scale.set(size,size*.8,1);a.p.material.opacity=.59*Math.max(0,1-a.age/4);if(a.age>=4)a.p.visible=false}for(let i=0;i<flakes;i++){fl[i*3+1]-=dt*fv[i];fl[i*3]+=dt*.45;if(fl[i*3+1]<0){fl[i*3+1]=55;fl[i*3]=R(-78,78);fl[i*3+2]=R(-58,65)}}fg.attributes.position.needsUpdate=true}
 fg.setDrawRange(0,Math.round(st.snow*flakes));for(let tr of trains){tr.cars.forEach((car,i)=>{let u=(tr.u-tr.dir*tr.offsets[i]/tr.route.len+1)%1;let p=tr.route.curve.getPointAt(u),t=tr.route.curve.getTangentAt(u).multiplyScalar(tr.dir);car.p.position.set(p.x,.32,p.z);car.p.rotation.y=Math.atan2(t.x,t.z);for(let w of car.wheels)w.rotation.x=wheelAngle*tr.dir;if(car.rods)for(let r of car.rods){r.position.y=.56+Math.sin(wheelAngle)*.14;r.position.z=-.15+Math.cos(wheelAngle)*.14}})}
 const tr=trains[0],lead=tr.cars[0].p.position,heading=tr.route.curve.getTangentAt(tr.u).multiplyScalar(tr.dir);camTarget.copy(st.follow?lead.clone().addScaledVector(heading,-2.7):V(0,1,0));if(st.follow)camTarget.y=1.9;let d=st.follow?followDist:wideDist;if(camera.aspect<1)d*=st.follow?1.22:1.2;let angle=orbit+(st.follow?Math.atan2(heading.x,heading.z):0);if(firstFrame){focus.copy(camTarget)}else focus.lerp(camTarget,.13);let target=V(focus.x+Math.sin(angle)*Math.cos(elev)*d,focus.y+Math.sin(elev)*d,focus.z+Math.cos(angle)*Math.cos(elev)*d);if(firstFrame)camera.position.copy(target);else camera.position.lerp(target,.13);camera.lookAt(focus);renderer.render(scene,camera);if(firstFrame){firstFrame=false;view.style.display='block';old.style.display='none';window.railway3D=true;resize()}requestAnimationFrame(safeTick)}
