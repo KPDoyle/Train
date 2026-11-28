@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/scenery/forest.jpg",
+      "destination": "https://npgallery.nps.gov/GetAsset/b10f50d7-09f9-4764-8f5d-4cf970f90237/proxyhires.jpg"
+    },
+    {
+      "source": "/scenery/mountains.jpg",
+      "destination": "https://www.nps.gov/features/yell/slidefile/scenics/winterscenes/Images/10045.jpg"
+    }
+  ]
+}
