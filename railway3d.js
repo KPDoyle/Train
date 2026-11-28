@@ -25,7 +25,17 @@ const fill=new THREE.DirectionalLight(0xa8c8ff,.7);fill.position.set(30,40,-65);
 const envCanvas=document.createElement('canvas');envCanvas.width=512;envCanvas.height=256;const ex=envCanvas.getContext('2d');let eg=ex.createLinearGradient(0,0,0,256);eg.addColorStop(0,'#557ca0');eg.addColorStop(.48,'#bccfdc');eg.addColorStop(.54,'#eff3f1');eg.addColorStop(1,'#56616a');ex.fillStyle=eg;ex.fillRect(0,0,512,256);let eh=ex.createRadialGradient(120,65,1,120,65,75);eh.addColorStop(0,'#fff8e4');eh.addColorStop(1,'rgba(255,245,220,0)');ex.fillStyle=eh;ex.fillRect(0,0,512,256);const et=new THREE.CanvasTexture(envCanvas);et.colorSpace=THREE.SRGBColorSpace;et.mapping=THREE.EquirectangularReflectionMapping;const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromEquirectangular(et).texture;et.dispose();pmrem.dispose();
 const sky=new THREE.Mesh(new THREE.SphereGeometry(350,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{top:{value:new THREE.Color(0x071326)},horizon:{value:new THREE.Color(0x6e8ca2)}},vertexShader:'varying vec3 v; void main(){v=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v; uniform vec3 top;uniform vec3 horizon;void main(){float h=pow(max(normalize(v).y,0.),.58);gl_FragColor=vec4(mix(horizon,top,h),1.);}'}));scene.add(sky);const moon=ball(scene,5,new THREE.MeshBasicMaterial({color:0xffe9c8}),-70,82,-145,32);moon.castShadow=false;
 const starsGeo=new THREE.BufferGeometry(),starsArray=[];for(let i=0;i<1100;i++){let a=R(0,Math.PI*2),h=R(.12,1),r=Math.sqrt(1-h*h)*220;starsArray.push(r*Math.cos(a),h*220,r*Math.sin(a))}starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(starsArray,3));const stars=new THREE.Points(starsGeo,new THREE.PointsMaterial({size:.35,color:0xfff3d8,transparent:true,opacity:.8}));scene.add(stars);
-function hill(x,z,rx,rz,height){let g=new THREE.PlaneGeometry(rx*2,rz*2,33,33);g.rotateX(-Math.PI/2);let a=g.attributes.position;for(let i=0;i<a.count;i++){let px=a.getX(i),pz=a.getZ(i),d=Math.sqrt((px/rx)**2+(pz/rz)**2);let h=Math.max(0,1-d);a.setY(i,Math.pow(h,.74)*height*(.85+.15*Math.sin(px*.26)+.10*Math.cos(pz*.33)) + Math.max(0,1-d)*R(0,1.8))}g.computeVertexNormals();mesh(root,g,snowCap,x,-.13,z,false)}
+const alpineRock=mat(0xffffff,.96,0,{vertexColors:true});
+function hill(x,z,rx,rz,height){let g=new THREE.PlaneGeometry(rx*2,rz*2,33,33);g.rotateX(-Math.PI/2);let a=g.attributes.position;for(let i=0;i<a.count;i++){let px=a.getX(i),pz=a.getZ(i),d=Math.sqrt((px/rx)**2+(pz/rz)**2);let h=Math.max(0,1-d);a.setY(i,Math.pow(h,.74)*height*(.85+.15*Math.sin(px*.26)+.10*Math.cos(pz*.33)) + Math.max(0,1-d)*R(0,1.8))}g.computeVertexNormals();
+const shades=[],colour=new THREE.Color(),snowColour=new THREE.Color(0xe8f0f2),normal=g.attributes.normal;
+for(let i=0;i<a.count;i++){
+  const striation=.05*Math.sin(a.getX(i)*1.9+a.getZ(i)*.85);
+  const cover=THREE.MathUtils.smoothstep(normal.getY(i)+striation,.60,.91);
+  colour.setHex(0x677883).lerp(snowColour,cover);
+  shades.push(colour.r,colour.g,colour.b);
+}
+g.setAttribute('color',new THREE.Float32BufferAttribute(shades,3));
+mesh(root,g,alpineRock,x,-.13,z,false)}
 for(let i=0;i<12;i++)hill(-125+i*24,-91-R(0,18),R(21,38),R(24,40),R(18,43));for(let i=0;i<7;i++)hill(-100+i*34,-62,R(16,23),R(12,20),R(4,12));
 const trees=[];function tree(x,z,s,decorated=false){let h=s*R(5.2,7.3);trees.push({x,z,h,s,decorated})}
 for(let i=0;i<260;i++){let x=R(-105,105),z=R(-88,-36);tree(x,z,R(.65,1.65))}for(let i=0;i<105;i++){let x=R(-87,87),z=R(-36,48);if(Math.abs(x)>55||z>34)tree(x,z,R(.7,1.45))}
@@ -40,8 +50,27 @@ function windowAt(xx,yy,zz,ww,hh){box(p,ww+.18,hh+.18,.12,wood,xx,yy,zz);box(p,w
 let count=isStation?6:2;for(let i=0;i<count;i++){let xx=-w*.37+(count===1?0:i*w*.74/(count-1));windowAt(xx,h*.65,d/2+.02,isStation?.92:.8,1.12);if(!isStation&&h>3.8)windowAt(xx,h*.28,d/2+.02,.8,.95)}
 box(p,.8,1.75,.13,green,0,.875,d/2+.08);box(p,.95,.12,.35,snowCap,0,.06,d/2+.18);ball(p,.055,brass,.28,.88,d/2+.2);for(let i=0;i<Math.ceil(w/.35);i++){let xx=-w/2+i*.35;ball(p,.055,festive[i%3],xx,h-.1,d/2+.22,6)}
 if(isStation){box(p,w+1,.13,2.25,roof,0,h*.48,d/2+1.05);box(p,w+1,.11,2.25,snowCap,0,h*.48+.11,d/2+1.05);for(let i=-2;i<=2;i++)cyl(p,.08,.11,h*.48,iron,i*w*.22,h*.24,d/2+1.92,8);let c=document.createElement('canvas');c.width=512;c.height=128;let a=c.getContext('2d');a.fillStyle='#1c3931';a.fillRect(0,0,512,128);a.strokeStyle='#d5bd83';a.lineWidth=5;a.strokeRect(5,5,502,118);a.fillStyle='#f2ddad';a.font='bold 48px Georgia';a.textAlign='center';a.fillText('FROSTHAVEN',256,79);let t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;box(p,5.1,1.25,.12,mat(0xffffff,.7,0,{map:t}),0,h*.82,d/2+.12)}
+// Icicles collect beneath both overhanging eaves.
+const icicles=[];
+for(const side of [-1,1])for(let i=0;i<Math.floor(d*3);i++){
+  const length=.12+.30*(.5+.5*Math.sin(i*7.61+w*2+side));
+  icicles.push({p:[side*(w/2+.37),h-length/2,-d/2+i/3],r:[Math.PI,0,0],s:[.045,length,.045]});
+}
+inst(p,geo('ConeGeometry',[1,1,5]),snowCap,icicles);
 return p}
-for(let [x,z,w,d,h,a] of [[-36,-21,5,4,4.8,.07],[-28,-24,6,4.6,4.7,-.1],[-17,-22,5.7,4.8,5.6,.1],[-7,-27,5.2,4.3,4.9,0],[12,-24,6.6,5,5.4,-.12],[23,-22,5.2,4,4.6,.12],[33,-26,6,5,5.5,-.15],[-36,6,5.2,4.8,4.8,.1],[31,5,5,4.4,4.5,-.2]])building(x,z,w,d,h,a);
+let villageIndex=0;
+for(let [x,z,w,d,h,a] of [[-36,-21,5,4,4.8,.07],[-28,-24,6,4.6,4.7,-.1],[-17,-22,5.7,4.8,5.6,.1],[-7,-27,5.2,4.3,4.9,0],[12,-24,6.6,5,5.4,-.12],[23,-22,5.2,4,4.6,.12],[33,-26,6,5,5.5,-.15],[-36,6,5.2,4.8,4.8,.1],[31,5,5,4.4,4.5,-.2]]){
+  const cottage=building(x,z,w,d,h,a);
+  if(villageIndex%2===0){
+    const texture=new THREE.CanvasTexture(Frosthaven.fronts[(villageIndex/2)%4]);
+    texture.colorSpace=THREE.SRGBColorSpace;
+    texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+    const frontage=mat(0xffffff,.78,0,{map:texture,emissiveMap:texture,emissive:0xffdfac,emissiveIntensity:.30});
+    mesh(cottage,geo('PlaneGeometry',[w*.96,w*.384]),frontage,0,w*.192+.04,d/2+.28,false);
+  }
+  villageIndex++;
+}
+
 const church=building(0,-31,7,9,6);box(church,2.8,9,2.8,stone,0,4.5,3.3);let sp=cyl(church,0,2.1,5.6,roof,0,11.8,3.3,4);sp.rotation.y=Math.PI/4;box(church,.12,1.3,.12,brass,0,15,3.3);box(church,.8,.12,.12,brass,0,15.2,3.3);let clock=cyl(church,.9,.9,.15,cream,0,7.3,4.78,32);clock.rotation.x=Math.PI/2;box(church,.05,.6,.06,iron,0,7.57,4.89);let hand=box(church,.48,.05,.06,iron,.2,7.3,4.89);hand.rotation.z=-.2;
 const station=building(-4,11.3,16,5.5,4.6,0,true);box(root,23,.35,4.9,stone,-4,.03,15.6);box(root,23,.08,4.9,snowCap,-4,.25,15.6);
 function lamp(x,z){let p=group(root,x,0,z);cyl(p,.07,.12,2.7,iron,0,1.35,0,10);box(p,.41,.47,.41,glass,0,2.82,0);for(let a of [-1,1])for(let b of [-1,1])box(p,.045,.55,.045,iron,a*.22,2.82,b*.22);let top=cyl(p,0,.36,.32,iron,0,3.2,0,4);top.rotation.y=Math.PI/4;ball(p,.09,brass,0,3.39,0)}
@@ -69,6 +98,46 @@ for(let i=0;i<5;i++){let p=group(root,-12+i*5.3,0,-12.2);box(p,2.7,.13,2.0,wood,
 // A low stone footbridge and icy brook beyond the village, plus rustic fencing.
 let brook=mesh(root,geo('PlaneGeometry',[8,21]),ice,54,.005,-15,false);brook.rotation.x=-Math.PI/2;brook.rotation.z=.35;
 let bridge=group(root,54,.03,-16);bridge.rotation.y=-.35;box(bridge,9,.24,2.6,stone,0,.62,0);for(let side of [-1,1]){box(bridge,9,.68,.28,stone,0,.92,side*1.23);box(bridge,9,.12,.42,snowCap,0,1.3,side*1.23)}for(let i=0;i<12;i++)box(bridge,.56,.12,2.1,wood,-3.85+i*.7,.78,0);
+
+// Leafless orchard trees reveal their branching structure against the snow.
+const limbs = [], barkSnow = [];
+function orchardLimb(start, direction, length, radius, depth) {
+  const end=start.clone().addScaledVector(direction,length);
+  const middle=start.clone().lerp(end,.5);
+  const rotation=new THREE.Euler().setFromQuaternion(
+    new THREE.Quaternion().setFromUnitVectors(V(0,1,0),direction)
+  );
+  const pose=[rotation.x,rotation.y,rotation.z];
+  limbs.push({p:middle.toArray(),r:pose,s:[radius,length,radius]});
+  if(depth<3 && direction.y<.84){
+    barkSnow.push({p:[middle.x,middle.y+radius*.76,middle.z],r:pose,s:[radius*.78,length*.91,radius*.78]});
+  }
+  if(depth===0)return;
+  const phase=R(0,Math.PI*2);
+  for(let j=0;j<(depth===3?4:3);j++){
+    const angle=phase+j*2.19;
+    const next=direction.clone().multiplyScalar(.58).add(V(Math.cos(angle)*.7,R(.08,.52),Math.sin(angle)*.7)).normalize();
+    orchardLimb(end,next,length*R(.58,.77),radius*.54,depth-1);
+  }
+}
+for(const [x,z] of [[-19,7],[18,8],[23,3],[-26,2],[4,34],[-7,36],[-21,34],[46,31],[57,-3],[-57,3]]){
+  orchardLimb(V(x,-.15,z),V(R(-.11,.11),1,R(-.11,.11)).normalize(),R(1.6,2.9),R(.20,.34),3);
+}
+inst(root,geo('CylinderGeometry',[.68,1,1,7]),bark,limbs);
+inst(root,geo('CylinderGeometry',[.62,1,1,6]),snowCap,barkSnow);
+
+// Drystone pasture walls have staggered courses, coping stones and broken snow caps.
+const masonry=[],coping=[];
+for(const [x,z,count] of [[-25,8,14],[8,6,14],[-18,34,30],[47,34,18],[-65,18,14]]){
+  for(let course=0;course<3;course++)for(let j=0;j<count;j++){
+    const xx=x+j*.65+(course%2)*.32, zz=z+.22*Math.sin(j*.3);
+    const length=R(.38,.45);
+    masonry.push({p:[xx,.08+course*.22,zz],r:[0,R(-.14,.14),0],s:[length,.18,R(.26,.32)]});
+    if(course===2)coping.push({p:[xx,.63,zz],s:[length,.09,.29]});
+  }
+}
+inst(root,geo('DodecahedronGeometry',[1,0]),mat(0x748088),masonry);
+inst(root,geo('DodecahedronGeometry',[1,0]),snowCap,coping);
 
 function wheel(p,x,y,z,r,body){let w=group(p,x,y,z);let tire=cyl(w,r,r,.15,iron,0,0,0,28);tire.rotation.z=Math.PI/2;let rim=cyl(w,r*.89,r*.89,.17,body,0,0,0,24);rim.rotation.z=Math.PI/2;for(let i=0;i<12;i++){let a=i*Math.PI/6;beam(w,V(.10,0,0),V(.10,Math.cos(a)*r*.84,Math.sin(a)*r*.84),.026,steel)}let hub=cyl(w,r*.22,r*.22,.23,brass,0,0,0,16);hub.rotation.z=Math.PI/2;return w}
 function boiler(p,r,l,m,x,y,z){let a=cyl(p,r,r,l,m,x,y,z,40);a.rotation.x=Math.PI/2;return a}
