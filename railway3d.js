@@ -111,7 +111,7 @@ for(let [x,z,w,d,h,a] of [[-36,-30,5,4,4.8,.07],[-26,-32,6,4.6,4.7,-.1],[-16,-34
   villageIndex++;
 }
 
-const church=building(1,-40,7,9,6);box(church,2.8,9,2.8,stone,0,4.5,3.3);
+const church=building(-20,8,7,9,6);box(church,2.8,9,2.8,stone,0,4.5,3.3);
 const churchSign=document.createElement('canvas');churchSign.width=512;churchSign.height=128;
 const signPaint=churchSign.getContext('2d');signPaint.fillStyle='#243d38';signPaint.fillRect(0,0,512,128);signPaint.strokeStyle='#d4b675';signPaint.lineWidth=8;signPaint.strokeRect(8,8,496,112);signPaint.fillStyle='#f3e3bf';signPaint.font='bold 76px Georgia';signPaint.textAlign='center';signPaint.textBaseline='middle';signPaint.fillText('St Thomas',256,66);
 const churchSignTexture=new THREE.CanvasTexture(churchSign);churchSignTexture.colorSpace=THREE.SRGBColorSpace;
