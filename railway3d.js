@@ -54,7 +54,7 @@ box(p,.8,1.75,.13,green,0,.875,d/2+.08);box(p,.95,.12,.35,snowCap,0,.06,d/2+.18)
  for(let i=0;i<=20;i++){
    const u=i/20,x=-w*.47+u*w*.94,y=h-.2-.52*4*u*(1-u),z=d/2+.27;
    garlandPoints.push(V(x,y,z));
-   if(i%2===0)garlandLights.push({p:[x,y-.07,z+.025],c:(i/2)%3});
+   if(i%1===0)garlandLights.push({p:[x,y-.07,z+.025],c:i%3});
  }
  tube(p,garlandPoints,.075,pine);
  festive.map((material,index)=>inst(p,geo('SphereGeometry',[.075,8,6]),material,garlandLights.filter(item=>item.c===index)));
@@ -62,6 +62,13 @@ box(p,.8,1.75,.13,green,0,.875,d/2+.08);box(p,.95,.12,.35,snowCap,0,.06,d/2+.18)
  const frontageLights=[];
  for(let i=0;i<Math.ceil(w/.48);i++)frontageLights.push({p:[-w/2+i*.48,h-.12,d/2+.32]});
  inst(p,geo('SphereGeometry',[.065,8,6]),festive[0],frontageLights);
+ // A second coloured light string traces the snowy roofline.
+ const roofBulbs=[];
+ for(let i=0;i<=24;i++){
+   const x=-w*.49+i*(w*.98/24),y=h+rise*(1-Math.abs(x)/(w*.49))+.18,z=d/2+.30;
+   roofBulbs.push({p:[x,y,z],c:i%3});
+ }
+ for(let colour=0;colour<3;colour++)inst(p,geo('SphereGeometry',[.09,8,6]),festive[colour],roofBulbs.filter(bulb=>bulb.c===colour));
  // A green wreath with red berries sits prominently above the door.
  const wreath=mesh(p,geo('TorusGeometry',[.34,.09,8,24]),pine,0,2.03,d/2+.26);
  for(let i=0;i<8;i++){const angle=i*Math.PI/4;ball(p,.075,i%2?festive[1]:brass,Math.cos(angle)*.34,2.03+Math.sin(angle)*.34,d/2+.35,8)}
@@ -176,13 +183,13 @@ box(p,1.58,.07,5.35,snowCap,0,2.18,0);let wheels=[];for(let s of [-1,1]){for(let
 const trains=[{route:routes[0],u:.19,dir:1,cars:[loco(red,'1225'),tender(red),coach(red),coach(red),coach(red)],offsets:[0,4.55,9.1,14.7,20.3]},{route:routes[1],u:.73,dir:-1,cars:[loco(green,'1896'),tender(green),coach(green),coach(green)],offsets:[0,4.55,9.1,14.7]}];let wheelAngle=0;
 const steamCanvas=document.createElement('canvas');steamCanvas.width=steamCanvas.height=64;let sx=steamCanvas.getContext('2d');let sg=sx.createRadialGradient(32,32,2,32,32,32);sg.addColorStop(0,'rgba(255,255,255,.8)');sg.addColorStop(.45,'rgba(235,240,246,.42)');sg.addColorStop(1,'rgba(210,220,230,0)');sx.fillStyle=sg;sx.fillRect(0,0,64,64);const steamTexture=new THREE.CanvasTexture(steamCanvas);const puffs=[];for(let i=0;i<110;i++){let m=new THREE.SpriteMaterial({map:steamTexture,color:0xd9e0e7,transparent:true,opacity:0,depthWrite:false});let p=new THREE.Sprite(m);p.visible=false;scene.add(p);puffs.push({p,age:10,v:V(0,0,0)})}
 let nextPuff=0,emitClock=0;function emit(tr){const a=puffs[nextPuff++%puffs.length];a.p.position.copy(tr.cars[0].p.localToWorld(V(0,2.85,1.8)));a.age=0;a.p.visible=true;const tangent=tr.route.curve.getTangentAt(tr.u).multiplyScalar(tr.dir);a.v.set(-tangent.x*2+R(-.4,.5),R(.8,1.7),-tangent.z*2+R(-.3,.3));a.p.material.opacity=.65}
-const flakes=2600,fl=new Float32Array(flakes*3),fv=new Float32Array(flakes);for(let i=0;i<flakes;i++){fl[i*3]=R(-78,78);fl[i*3+1]=R(1,55);fl[i*3+2]=R(-58,65);fv[i]=R(1.1,3.4)}let fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(fl,3));const fs=new THREE.Points(fg,new THREE.PointsMaterial({color:0xffffff,size:.42,map:steamTexture,transparent:true,opacity:1,depthWrite:false}));scene.add(fs);
+const flakes=4800,fl=new Float32Array(flakes*3),fv=new Float32Array(flakes);for(let i=0;i<flakes;i++){fl[i*3]=R(-78,78);fl[i*3+1]=R(1,55);fl[i*3+2]=R(-58,65);fv[i]=R(1.6,4.1)}let fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(fl,3));const fs=new THREE.Points(fg,new THREE.PointsMaterial({color:0xffffff,size:.68,map:steamTexture,transparent:true,opacity:1,depthWrite:false}));scene.add(fs);
 let lastTheme='',lastReset=-1,lastMode=null,orbit=-1.13,wideDist=126,followDist=20,elev=.30,focus=V(0,0,0),camTarget=V(0,0,0),last=performance.now(),firstFrame=true;const pointers=new Map();
 const view=renderer.domElement;view.id='realistic-world';view.setAttribute('aria-label','Real-time three-dimensional Christmas steam railway');view.style.cssText='display:block;width:100%;height:clamp(390px,65vw,690px);touch-action:none;cursor:grab';stage.insertBefore(view,old);view.style.display='none';
 const badge=document.createElement('div');badge.style.cssText='position:absolute;bottom:12px;left:15px;background:#142334cc;color:#e7d4af;border:1px solid #cbb17a55;border-radius:16px;padding:7px 11px;font-size:10px;pointer-events:none';badge.textContent='3D LIVE · Drag to orbit · Pinch or scroll to zoom';stage.append(badge);
 function resize(){let w=stage.clientWidth,h=(document.fullscreenElement===stage||stage.classList.contains('immersive'))?stage.clientHeight:(view.clientHeight||old.clientHeight||500);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize);resize();
 function zoom(factor){if(window.railwayState().follow)followDist=Math.max(8,Math.min(55,followDist*factor));else wideDist=Math.max(25,Math.min(200,wideDist*factor))}
-window.railwayZoom=zoom;
+window.railwayZoom=zoom;window.railwayCameraMove=(dx,dy)=>{orbit-=dx*.22;elev=THREE.MathUtils.clamp(elev+dy*.13,.12,1.2)};
 view.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});view.setPointerCapture(e.pointerId);view.style.cursor='grabbing'});
 view.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;let prev=pointers.get(e.pointerId),other=[...pointers].find(([id])=>id!==e.pointerId);if(other){let p=other[1],before=Math.hypot(prev.x-p.x,prev.y-p.y),after=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(before>2&&after>2)zoom(before/after)}else{orbit-=(e.clientX-prev.x)*.006;elev=Math.max(.12,Math.min(1.2,elev+(e.clientY-prev.y)*.005))}pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})});
 const up=e=>{pointers.delete(e.pointerId);if(!pointers.size)view.style.cursor='grab'};view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);view.addEventListener('lostpointercapture',up);view.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))},{passive:false});
