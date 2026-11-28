@@ -55,11 +55,11 @@ footer { padding-bottom: max(12px, env(safe-area-inset-bottom)) !important; }
 .view-buttons{display:flex;gap:6px;flex-wrap:wrap}
 .view-buttons{display:flex;gap:6px;flex-wrap:wrap}
 #sceneStatus{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#f2e2c1;background:radial-gradient(ellipse at 50% 38%,#314b63,#132334 78%);font:clamp(16px,2vw,22px) Georgia,serif;letter-spacing:.03em;z-index:1}#sceneStatus[hidden]{display:none}
-#stage .overlay{top:max(16px,env(safe-area-inset-top));left:var(--left);width:min(640px,calc(100% - var(--left) - var(--right)));padding:16px clamp(15px,2.4vw,24px) 18px;border-left:3px solid #e8c582;border-radius:0 14px 14px 0;background:linear-gradient(90deg,rgba(8,20,34,.88) 0%,rgba(8,20,34,.72) 72%,rgba(8,20,34,0) 100%);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);text-shadow:0 2px 5px #000,0 4px 16px #000b}
-#stage .overlay .eyebrow{color:#f3d392;font-weight:700;letter-spacing:2.4px;text-shadow:0 1px 4px #000}
-#stage .overlay h2{color:#fff2d5;text-shadow:0 2px 4px #07111d,0 5px 16px #000d;-webkit-text-stroke:.25px rgba(8,20,34,.45)}
-#stage .overlay p{color:#fff3df;text-shadow:0 2px 5px #000}
-@media(max-width:760px){#stage .overlay{width:calc(100% - var(--left) - var(--right));padding:13px 15px 15px}#stage .overlay h2{font-size:clamp(23px,6vw,34px)}}
+#stage .overlay{top:max(16px,env(safe-area-inset-top));left:var(--left);padding:0;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 2px 5px rgba(255,255,255,.9),0 3px 9px rgba(255,255,255,.55)}
+#stage .overlay .eyebrow{color:#17334a;font-weight:700;letter-spacing:2.4px;text-shadow:0 1px 2px rgba(255,255,255,.9)}
+#stage .overlay h2{color:#10283b;text-shadow:0 1px 1px rgba(255,255,255,.95),0 3px 8px rgba(255,255,255,.7);-webkit-text-stroke:0}
+#stage .overlay p{color:#17334a;text-shadow:0 1px 2px rgba(255,255,255,.95),0 2px 5px rgba(255,255,255,.65)}
+@media(max-width:760px){#stage .overlay h2{font-size:clamp(23px,6vw,34px)}}
 </style></head><body><header><div class="brand"><div class="seal" aria-hidden="true">✦</div><div><small>A miniature world · © Kevin 🥂</small><h1>St Thomas Winter Railway</h1></div></div><button id="full">⛶ Full screen</button></header><main><section class="cab" aria-label="Railway controls">
   <div class="cab-bar">
     
