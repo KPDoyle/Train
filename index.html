@@ -51,14 +51,14 @@ footer { padding-bottom: max(12px, env(safe-area-inset-bottom)) !important; }
   .cab .bottom { grid-template-columns: 1fr; }
 }
 .camera-hint{color:#c7b38f;font-size:12px;letter-spacing:.3px;text-transform:none;margin:12px 0 0}
-</style></head><body><header><div class="brand"><div class="seal" aria-hidden="true">✦</div><div><small>A miniature world · © Kevin 🥂</small><h1>St Thomas Winter Railway</h1></div></div><button id="full">⛶ Full screen</button></header><main><section class="cab" aria-label="Railway controls">
+#stage #spindrift{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}.overlay,.status{z-index:2}</style></head><body><header><div class="brand"><div class="seal" aria-hidden="true">✦</div><div><small>A miniature world · © Kevin 🥂</small><h1>St Thomas Winter Railway</h1></div></div><button id="full">⛶ Full screen</button></header><main><section class="cab" aria-label="Railway controls">
   <div class="cab-bar">
     
     <div class="regulator"><div class="line" style="margin-top:12px"><label for="speed">Regulator</label><span id="speedval">60%</span></div><input id="speed" aria-label="Train speed" type="range" min="0" max="100" value="60"></div>
     <button id="moreControls" aria-expanded="false" aria-controls="morePanel">More controls <span aria-hidden="true">▾</span></button>
   </div>
   <div id="morePanel" class="bottom" hidden><div class="panel"><small>02 / Snow</small><h2>Snowfall</h2><div class="line" style="margin-top:12px"><label for="snow">Snowfall</label><span id="snowval">100%</span></div><input id="snow" aria-label="Snow intensity" type="range" min="0" max="100" value="100"></div><div class="panel"><small>03 / View</small><h2>Camera</h2><div class="controls" style="margin-top:10px"><button id="follow" aria-pressed="true">Follow express</button><button id="wide" aria-pressed="false">Wide view</button><button id="zoomIn" aria-label="Zoom in">＋</button><button id="zoomOut" aria-label="Zoom out">−</button></div><p class="camera-hint">Drag the scene to look around. Pinch to zoom.</p></div></div></div>
-</section><section class="stage" id="stage"><canvas id="world" role="img" aria-label="Animated illustrated winter railway with two steam trains, snowy mountains, a Christmas village, station and stone viaduct"></canvas><div class="overlay"><div class="eyebrow">The Christmas collection / No. 01</div><h2>Cowes Christmas before Beeching</h2><p>A little world, alive with Christmas magic.</p></div><button id="exitFull" hidden aria-label="Exit full screen">✕ Exit full screen</button><div class="status"><span class="dot" id="dot"></span><span id="live">RAILWAY IN MOTION</span></div></section></main><footer style="display:block;text-align:center;padding:20px 4vw 12px"><div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 12px;color:#f7dfa8;font-family:Georgia,serif"><span class="seal" aria-hidden="true" style="width:35px;height:35px;font-size:20px">✦</span><span style="font-size:20px">St Thomas Winter Railway</span></div><small style="display:block;text-align:center;margin:0 auto 1rem;color:#f7dfa8;font-family:Georgia,serif;letter-spacing:normal;text-transform:none;font-size:12px">© 2026 Kevin Doyle 🥂</small></footer>
+</section><section class="stage" id="stage"><canvas id="world" role="img" aria-label="Animated illustrated winter railway with two steam trains, snowy mountains, a Christmas village, station and stone viaduct"></canvas><canvas id="spindrift" aria-hidden="true"></canvas><div class="overlay"><div class="eyebrow">The Christmas collection / No. 01</div><h2>Cowes Christmas before Beeching</h2><p>A little world, alive with Christmas magic.</p></div><button id="exitFull" hidden aria-label="Exit full screen">✕ Exit full screen</button><div class="status"><span class="dot" id="dot"></span><span id="live">RAILWAY IN MOTION</span></div></section></main><footer style="display:block;text-align:center;padding:20px 4vw 12px"><div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 12px;color:#f7dfa8;font-family:Georgia,serif"><span class="seal" aria-hidden="true" style="width:35px;height:35px;font-size:20px">✦</span><span style="font-size:20px">St Thomas Winter Railway</span></div><small style="display:block;text-align:center;margin:0 auto 1rem;color:#f7dfa8;font-family:Georgia,serif;letter-spacing:normal;text-transform:none;font-size:12px">© 2026 Kevin Doyle 🥂</small></footer>
 <script src="./frosthaven.js"></script>
 <script>
 'use strict';
@@ -77,7 +77,45 @@ function tree(x,y,s,front=false,festive=false){g.save();g.translate(x,y);g.scale
  line(g,xx-2,yy-1,xx+u*4,yy,'#e4edf0',1.2);
 }if(festive){for(let i=0;i<34;i++){let yy=-17-rand()*83,xx=(rand()-.5)*(75*(1-(Math.abs(yy)-17)/125));lights.push({x:x+xx*s,y:y+yy*s,r:2.6*s,col:['#ffd17c','#ed7771','#98dcd2'][i%3],phase:rand()*TAU})}poly(g,Array.from({length:10},(_,i)=>{let a=-Math.PI/2+i*Math.PI/5,r=i%2?5:13;return [Math.cos(a)*r,-157+Math.sin(a)*r]}),'#ffdb85');lights.push({x,y:y-157*s,r:6*s,col:'#ffdb85',phase:0})}g.restore()}
 function windowPane(x,y,w,h){rect(g,x-3,y-3,w+6,h+6,'#493e38');rect(g,x,y,w,h,grad(g,x,y,x+w,y+h,[[0,'#ffe3a0'],[1,'#b87036']]));line(g,x+w/2,y,x+w/2,y+h,'#654a39',2);line(g,x,y+h*.47,x+w,y+h*.47,'#654a39',2);rect(g,x-4,y+h,w+8,3,'#e5e9e8');lights.push({x:x+w/2,y:y+h/2,r:Math.max(w,h)*.8,col:'#ffd18b',phase:rand()*TAU,window:true})}
-function house(x,y,w,h,type=0){let roof=h*.48;let colors=['#886c64','#8b7461','#667b82','#a48a73','#6e7c72'];let wall=colors[type%colors.length];g.save();g.translate(x,y);ellipse(g,w*.48,3,w*.68,12,'#273b4740');rect(g,0,-h,w,h,wall);for(let j=0;j<h;j+=8){line(g,0,-j,w,-j,'#ffffff0e');for(let i=(j%16?7:0);i<w;i+=17)line(g,i,-j,i,-j-8,'#322b2720')}poly(g,[[-9,-h],[w/2,-h-roof],[w+9,-h]],'#384451');poly(g,[[-12,-h-2],[w/2,-h-roof-6],[w+12,-h-2],[w+6,-h+5],[w/2,-h-roof+7],[-7,-h+5]],'#e4edf1');rect(g,w*.72,-h-roof*.8,13,roof*.65,'#79605a');rect(g,w*.72-3,-h-roof*.8-3,19,5,'#eef4f7');for(let f=0;f<2;f++)for(let k=0;k<2;k++){let xx=w*(.18+.5*k),yy=-h+12+f*h*.43;rect(g,xx-3,yy-3,w*.15+6,h*.19+6,'#423d3b');rect(g,xx,yy,w*.15,h*.19,grad(g,xx,yy,xx,yy+h*.19,[[0,'#ffe9b1'],[1,'#bd7338']]));line(g,xx+w*.075,yy,xx+w*.075,yy+h*.19,'#6c4d37',2);line(g,xx,yy+h*.095,xx+w*.15,yy+h*.095,'#6c4d37',2);lights.push({x:x+xx+w*.075,y:y+yy+h*.095,r:w*.15,col:'#ffd48b',phase:rand()*TAU,window:true})}rect(g,w*.43,-h*.33,w*.16,h*.33,'#453b35');ellipse(g,w*.55,-h*.15,2,2,'#d4b476');for(let k=0;k<7;k++){let xx=w*k/6;lights.push({x:x+xx,y:y-h+3,r:2.5,col:k%2?'#ffdb88':'#e98e72',phase:rand()*TAU})}
+
+const lampColours=['#ff3939','#ffc329','#abff32','#13eaa9','#22ceff','#487eff','#ac58ff','#ff43b6','#fff1ba'];
+const haloSprites=lampColours.map(colour=>{
+  const tile=document.createElement('canvas');tile.width=tile.height=32;
+  const brush=tile.getContext('2d'),halo=brush.createRadialGradient(16,16,0,16,16,16);
+  halo.addColorStop(0,'white');halo.addColorStop(.13,colour);halo.addColorStop(.36,colour+'aa');halo.addColorStop(1,colour+'00');
+  brush.fillStyle=halo;brush.fillRect(0,0,32,32);return tile;
+});
+function lightStrand(x1,y1,x2,y2,sag=0){
+  const count=Math.max(2,Math.ceil(Math.hypot(x2-x1,y2-y1)/6));
+  for(let k=0;k<=count;k++){const u=k/count;lights.push({x:mix(x1,x2,u),y:mix(y1,y2,u)+4*sag*u*(1-u),bulb:k%lampColours.length,phase:k*.65+x1*.06})}
+}
+const stormCanvas=$('spindrift'),stormBrush=stormCanvas.getContext('2d');
+const gusts=Array.from({length:1300},(_,i)=>({x:Math.random(),y:Math.random(),depth:.3+(i%13)/13}));
+let weatherTime=0;
+function drawGusts(dt){
+  const w=stormCanvas.clientWidth,h=stormCanvas.clientHeight;
+  if(!w||!h)return;
+  if(stormCanvas.width!==w||stormCanvas.height!==h){stormCanvas.width=w;stormCanvas.height=h}
+  const brush=stormBrush;
+  brush.clearRect(0,0,w,h);
+  const storm=Math.max(0,(snow-.62)/.38)**2;
+  if(!storm)return;
+  weatherTime+=dt;
+  const wind=1+.37*Math.sin(weatherTime*1.6);
+  brush.fillStyle='rgba(218,232,245,'+storm*(.12+.06*wind)+')';brush.fillRect(0,0,w,h);
+  for(let layer=0;layer<3;layer++){
+    brush.beginPath();
+    for(let i=layer;i<gusts.length*storm;i+=3){
+      const f=gusts[i],v=f.depth;
+      f.x=(f.x+dt*wind*(120+230*v)/w)%1;f.y=(f.y+dt*(110+145*v)/h)%1;
+      const x=f.x*w,y=f.y*h;
+      brush.moveTo(x,y);brush.lineTo(x+v*(2+layer)*wind,y+v*(2+layer));
+    }
+    brush.strokeStyle='rgba(249,253,255,'+(.32+layer*.18)+')';brush.lineWidth=1+layer*.8;brush.lineCap='round';brush.stroke();
+  }
+}
+
+function house(x,y,w,h,type=0){let roof=h*.48;let colors=['#886c64','#8b7461','#667b82','#a48a73','#6e7c72'];let wall=colors[type%colors.length];lightStrand(x-7,y-h,x+w/2,y-h-roof);lightStrand(x+w/2,y-h-roof,x+w+7,y-h);lightStrand(x,y-h*.53,x+w,y-h*.53,5);g.save();g.translate(x,y);ellipse(g,w*.48,3,w*.68,12,'#273b4740');rect(g,0,-h,w,h,wall);for(let j=0;j<h;j+=8){line(g,0,-j,w,-j,'#ffffff0e');for(let i=(j%16?7:0);i<w;i+=17)line(g,i,-j,i,-j-8,'#322b2720')}poly(g,[[-9,-h],[w/2,-h-roof],[w+9,-h]],'#384451');poly(g,[[-12,-h-2],[w/2,-h-roof-6],[w+12,-h-2],[w+6,-h+5],[w/2,-h-roof+7],[-7,-h+5]],'#e4edf1');rect(g,w*.72,-h-roof*.8,13,roof*.65,'#79605a');rect(g,w*.72-3,-h-roof*.8-3,19,5,'#eef4f7');for(let f=0;f<2;f++)for(let k=0;k<2;k++){let xx=w*(.18+.5*k),yy=-h+12+f*h*.43;rect(g,xx-3,yy-3,w*.15+6,h*.19+6,'#423d3b');rect(g,xx,yy,w*.15,h*.19,grad(g,xx,yy,xx,yy+h*.19,[[0,'#ffe9b1'],[1,'#bd7338']]));line(g,xx+w*.075,yy,xx+w*.075,yy+h*.19,'#6c4d37',2);line(g,xx,yy+h*.095,xx+w*.15,yy+h*.095,'#6c4d37',2);lights.push({x:x+xx+w*.075,y:y+yy+h*.095,r:w*.15,col:'#ffd48b',phase:rand()*TAU,window:true})}rect(g,w*.43,-h*.33,w*.16,h*.33,'#453b35');ellipse(g,w*.55,-h*.15,2,2,'#d4b476');for(let k=0;k<7;k++){let xx=w*k/6;lights.push({x:x+xx,y:y-h+3,r:2.5,col:k%2?'#ffdb88':'#e98e72',phase:rand()*TAU})}
  // Evergreen swag, warm bulbs, red bows and a wreath decorate every facade.
  g.beginPath();g.moveTo(3,-h+8);g.quadraticCurveTo(w*.5,-h+26,w-3,-h+8);g.strokeStyle='#294a38';g.lineWidth=5;g.stroke();
  for(let i=0;i<19;i++){let u=i/18,xx=3+u*(w-6),yy=-h+8+18*4*u*(1-u);ellipse(g,xx,yy,3.2,2.2,i%3===0?'#a83f42':'#426846');lights.push({x:x+xx,y:y+yy,r:3.8,col:['#ffca70','#ff645e','#63d7ce'][i%3],phase:rand()*TAU})}
@@ -142,6 +180,9 @@ for (const x of [577,1015]) {
 line(g,990,657,990,687,'#36444b',3);ellipse(g,990,650,10,10,'#e7dcbf','#826c49',2);
 for(let j=0;j<12;j++){const a=j*TAU/12;line(g,990+8*Math.cos(a),650+8*Math.sin(a),990+7*Math.cos(a),650+7*Math.sin(a),'#51463c',1)}
 line(g,990,650,986,648,'#35424a',1.5);line(g,990,650,992,643,'#35424a',1);
+lightStrand(600,616,797,584);lightStrand(797,584,995,616);lightStrand(626,625,967,625,5);
+lightStrand(918,352,968,247);lightStrand(968,247,1018,352);lightStrand(930,396,1006,396,5);
+for(let i=0;i<4;i++){const x=35+(2+i*3)*106;lightStrand(x,453,x+66,453,3)}
 // fencing and near trees
 for(let x=0;x<W;x+=30){rect(g,x,798,4,27,'#53636b');rect(g,x-2,796,8,4,'#e2edf2')}line(g,0,806,W,806,'#8296a0',3);line(g,0,818,W,818,'#8296a0',3);
 
@@ -157,11 +198,11 @@ rect(ctx,-78,-63,31,48,body);rect(ctx,-82,-66,39,5,'#202b31');rect(ctx,-70,-55,1
 function resize(){let d=Math.min(devicePixelRatio||1,2),r=c.getBoundingClientRect();if(r.width&&r.height){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}}
 function initSnow(){seed=71;particles=Array.from({length:1200},()=>({x:rand()*W,y:rand()*H,z:1+rand()*2.9,p:rand()*TAU}))}
 function emit(x,y,dir,sc){if(smoke.length>140)return;smoke.push({x:x+dir*8*sc,y:y-69*sc,vx:-dir*(15+Math.random()*23),age:0,size:6*sc})}
-function render(now){let dt=Math.min((now-last)/1000||0,.045);last=now;if(running){t+=dt;p1+=dt*speed*115;p2-=dt*speed*84;if(p1>W+650)p1=-80;if(p2<-650)p2=W+80;if(speed>0&&Math.floor(t*12)!==Math.floor((t-dt)*12)){emit(p1,774,1,1.45);emit(p2,567,-1,.85)}for(let p of smoke){p.age+=dt;p.x+=p.vx*dt;p.y-=dt*(22+p.age*5)}smoke=smoke.filter(p=>p.age<3.4);for(let f of particles){f.y+=dt*(22+f.z*24);f.x+=dt*(8+Math.sin(t+f.p)*13);if(f.y>H)f.y=0;if(f.x>W)f.x=0;if(f.x<0)f.x=W}}
+function render(now){let dt=Math.min((now-last)/1000||0,.045);last=now;drawGusts(running?dt:0);if(running){t+=dt;p1+=dt*speed*115;p2-=dt*speed*84;if(p1>W+650)p1=-80;if(p2<-650)p2=W+80;if(speed>0&&Math.floor(t*12)!==Math.floor((t-dt)*12)){emit(p1,774,1,1.45);emit(p2,567,-1,.85)}for(let p of smoke){p.age+=dt;p.x+=p.vx*dt;p.y-=dt*(22+p.age*5)}smoke=smoke.filter(p=>p.age<3.4);for(let f of particles){f.y+=dt*(22+f.z*24);f.x+=dt*(8+Math.sin(t+f.p)*13);if(f.y>H)f.y=0;if(f.x>W)f.x=0;if(f.x<0)f.x=W}}
 if(window.railway3D){requestAnimationFrame(render);return}let aspect=c.width/c.height,visible=Math.min(W,Math.max(320,(follow?aspect*H*.83:aspect*H)*fallbackZoom)),s=c.width/visible,sceneHeight=c.height/s;
 let target=follow?Math.max(0,Math.min(W-visible,p1-visible*.58)):Math.max(0,(W-visible)/2);viewX=mix(viewX,target,.065);viewX=Math.max(0,Math.min(W-visible,viewX));let y0=Math.max(0,Math.min(H-sceneHeight,H-sceneHeight)),sy=c.height/Math.min(H,sceneHeight);
 ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#24394b';ctx.fillRect(0,0,c.width,c.height);ctx.setTransform(s,0,0,sy,-viewX*s,-y0*sy);ctx.drawImage(bg,0,0);
-for(let l of lights){let a=l.window?.12:.22+.15*Math.sin(t*2+l.phase);glow(ctx,l.x,l.y,l.window?l.r:l.r*4,'255,192,103',a);if(!l.window)ellipse(ctx,l.x,l.y,l.r,l.r,l.col)}
+for(let l of lights){if(l.bulb!==undefined){const size=13+6*Math.sin(t*3+l.phase);ctx.drawImage(haloSprites[l.bulb],l.x-size/2,l.y-size/2,size,size);continue}let a=l.window?.12:.22+.15*Math.sin(t*2+l.phase);glow(ctx,l.x,l.y,l.window?l.r:l.r*4,'255,192,103',a);if(!l.window)ellipse(ctx,l.x,l.y,l.r,l.r,l.col)}
 for(let p of smoke){let a=(1-p.age/3.4)*.24;ellipse(ctx,p.x,p.y,p.size+p.age*10,p.size+p.age*7,'rgba(219,227,233,'+a+')')}
 train(p2,567,-1,.85,1,-p2/12);train(p1,774,1,1.45,0,p1/19);
 for(let i=0;i<Math.floor(particles.length*snow);i++){let f=particles[i];ellipse(ctx,f.x,f.y,f.z,f.z,'rgba(255,255,255,'+(.25+f.z*.3)+')')}
