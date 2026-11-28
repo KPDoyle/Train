@@ -100,7 +100,10 @@ for (let stretch=0;stretch<8;stretch++) {
   }
 }
 // Church, clock and village square
-rect(g,930,350,76,155,'#8b9397');poly(g,[[918,352],[968,247],[1018,352]],'#364a60');poly(g,[[918,352],[968,247],[945,315]],'#e8f1f4');line(g,968,228,968,250,'#d5b37b',4);line(g,959,235,977,235,'#d5b37b',3);ellipse(g,968,377,18,18,'#e6d7b0','#544e43',3);line(g,968,377,968,365,'#53443a',2);line(g,968,377,979,382,'#53443a',2);windowPane(952,412,32,48);tree(1060,540,.93,true,true);
+rect(g,930,350,76,155,'#8b9397');poly(g,[[918,352],[968,247],[1018,352]],'#364a60');poly(g,[[918,352],[968,247],[945,315]],'#e8f1f4');line(g,968,228,968,250,'#d5b37b',4);line(g,959,235,977,235,'#d5b37b',3);ellipse(g,968,377,18,18,'#e6d7b0','#544e43',3);line(g,968,377,968,365,'#53443a',2);line(g,968,377,979,382,'#53443a',2);windowPane(952,412,32,48);
+// Enamel parish sign beneath the clock tower.
+rect(g,929,461,78,22,'#273c39');rect(g,932,464,72,16,'#e5d4ad');g.strokeStyle='#ad8c52';g.lineWidth=1.5;g.strokeRect(932,464,72,16);g.fillStyle='#273c39';g.font='bold 11px Georgia';g.textAlign='center';g.fillText('St Thomas',968,476);
+tree(1060,540,.93,true,true);
 for(let i=0;i<11;i++)lamp(46+i*170,539,.65);
 // winding snowy lane, frozen pond and bridge details
 poly(g,[[0,553],[360,518],[670,532],[970,561],[1450,520],[1800,551],[1800,575],[1450,546],[980,582],[660,551],[360,544],[0,580]],'#a0b2be');for(let i=0;i<18;i++){let x=i*104+20;line(g,x,554,x+38,550,'#e9f1f4',2)}

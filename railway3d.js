@@ -71,7 +71,13 @@ for(let [x,z,w,d,h,a] of [[-36,-30,5,4,4.8,.07],[-26,-32,6,4.6,4.7,-.1],[-16,-34
   villageIndex++;
 }
 
-const church=building(1,-40,7,9,6);box(church,2.8,9,2.8,stone,0,4.5,3.3);let sp=cyl(church,0,2.1,5.6,roof,0,11.8,3.3,4);sp.rotation.y=Math.PI/4;box(church,.12,1.3,.12,brass,0,15,3.3);box(church,.8,.12,.12,brass,0,15.2,3.3);let clock=cyl(church,.9,.9,.15,cream,0,7.3,4.78,32);clock.rotation.x=Math.PI/2;box(church,.05,.6,.06,iron,0,7.57,4.89);let hand=box(church,.48,.05,.06,iron,.2,7.3,4.89);hand.rotation.z=-.2;
+const church=building(1,-40,7,9,6);box(church,2.8,9,2.8,stone,0,4.5,3.3);
+const churchSign=document.createElement('canvas');churchSign.width=512;churchSign.height=128;
+const signPaint=churchSign.getContext('2d');signPaint.fillStyle='#243d38';signPaint.fillRect(0,0,512,128);signPaint.strokeStyle='#d4b675';signPaint.lineWidth=8;signPaint.strokeRect(8,8,496,112);signPaint.fillStyle='#f3e3bf';signPaint.font='bold 76px Georgia';signPaint.textAlign='center';signPaint.textBaseline='middle';signPaint.fillText('St Thomas',256,66);
+const churchSignTexture=new THREE.CanvasTexture(churchSign);churchSignTexture.colorSpace=THREE.SRGBColorSpace;
+const churchSignMaterial=mat(0xffffff,.58,0,{map:churchSignTexture});
+box(church,2.18,.56,.13,wood,0,3.65,4.73);
+mesh(church,geo('PlaneGeometry',[2.05,.43]),churchSignMaterial,0,3.65,4.805,false);let sp=cyl(church,0,2.1,5.6,roof,0,11.8,3.3,4);sp.rotation.y=Math.PI/4;box(church,.12,1.3,.12,brass,0,15,3.3);box(church,.8,.12,.12,brass,0,15.2,3.3);let clock=cyl(church,.9,.9,.15,cream,0,7.3,4.78,32);clock.rotation.x=Math.PI/2;box(church,.05,.6,.06,iron,0,7.57,4.89);let hand=box(church,.48,.05,.06,iron,.2,7.3,4.89);hand.rotation.z=-.2;
 const station=building(-4,9.6,16,5.5,4.6,0,true);box(root,23,.35,4.9,stone,-4,.03,13.9);box(root,23,.08,4.9,snowCap,-4,.25,13.9);
 function lamp(x,z){let p=group(root,x,0,z);cyl(p,.07,.12,2.7,iron,0,1.35,0,10);box(p,.41,.47,.41,glass,0,2.82,0);for(let a of [-1,1])for(let b of [-1,1])box(p,.045,.55,.045,iron,a*.22,2.82,b*.22);let top=cyl(p,0,.36,.32,iron,0,3.2,0,4);top.rotation.y=Math.PI/4;ball(p,.09,brass,0,3.39,0)}
 for(let i=0;i<8;i++)lamp(-14+i*3,15.8);for(let i=0;i<12;i++)lamp(-38+i*7,-28.3);const pool=new THREE.PointLight(0xffb45e,25,28,2);pool.position.set(-4,5,16);scene.add(pool);const villageLight=new THREE.PointLight(0xffbd6b,33,32,2);villageLight.position.set(4,6,-30);scene.add(villageLight);
