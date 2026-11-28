@@ -48,7 +48,24 @@ function building(x,z,w,d,h,angle=0,isStation=false){let p=group(root,x,0,z);p.r
 box(p,.68,1.9,.65,stone,w*.28,h+rise*.55,-d*.26);box(p,.85,.14,.82,snowCap,w*.28,h+rise*.55+.96,-d*.26);
 function windowAt(xx,yy,zz,ww,hh){box(p,ww+.18,hh+.18,.12,wood,xx,yy,zz);box(p,ww,hh,.13,glass,xx,yy,zz+.05);box(p,.07,hh,.16,wood,xx,yy,zz+.15);box(p,ww,.07,.16,wood,xx,yy,zz+.15);box(p,ww+.25,.10,.28,snowCap,xx,yy-hh/2-.08,zz+.12)}
 let count=isStation?6:2;for(let i=0;i<count;i++){let xx=-w*.37+(count===1?0:i*w*.74/(count-1));windowAt(xx,h*.65,d/2+.02,isStation?.92:.8,1.12);if(!isStation&&h>3.8)windowAt(xx,h*.28,d/2+.02,.8,.95)}
-box(p,.8,1.75,.13,green,0,.875,d/2+.08);box(p,.95,.12,.35,snowCap,0,.06,d/2+.18);ball(p,.055,brass,.28,.88,d/2+.2);for(let i=0;i<Math.ceil(w/.35);i++){let xx=-w/2+i*.35;ball(p,.055,festive[i%3],xx,h-.1,d/2+.22,6)}
+box(p,.8,1.75,.13,green,0,.875,d/2+.08);box(p,.95,.12,.35,snowCap,0,.06,d/2+.18);ball(p,.055,brass,.28,.88,d/2+.2);
+ // Evergreen garland and coloured bulbs dress the front of every building.
+ const garlandPoints=[],garlandLights=[];
+ for(let i=0;i<=20;i++){
+   const u=i/20,x=-w*.47+u*w*.94,y=h-.2-.52*4*u*(1-u),z=d/2+.27;
+   garlandPoints.push(V(x,y,z));
+   if(i%2===0)garlandLights.push({p:[x,y-.07,z+.025],c:(i/2)%3});
+ }
+ tube(p,garlandPoints,.075,pine);
+ festive.map((material,index)=>inst(p,geo('SphereGeometry',[.075,8,6]),material,garlandLights.filter(item=>item.c===index)));
+ // The shop window sequence also carries a line of warm miniature lights.
+ const frontageLights=[];
+ for(let i=0;i<Math.ceil(w/.48);i++)frontageLights.push({p:[-w/2+i*.48,h-.12,d/2+.32]});
+ inst(p,geo('SphereGeometry',[.065,8,6]),festive[0],frontageLights);
+ // A green wreath with red berries sits prominently above the door.
+ const wreath=mesh(p,geo('TorusGeometry',[.34,.09,8,24]),pine,0,2.03,d/2+.26);
+ for(let i=0;i<8;i++){const angle=i*Math.PI/4;ball(p,.075,i%2?festive[1]:brass,Math.cos(angle)*.34,2.03+Math.sin(angle)*.34,d/2+.35,8)}
+
 if(isStation){box(p,w+1,.13,2.25,roof,0,h*.48,d/2+1.05);box(p,w+1,.11,2.25,snowCap,0,h*.48+.11,d/2+1.05);for(let i=-2;i<=2;i++)cyl(p,.08,.11,h*.48,iron,i*w*.22,h*.24,d/2+1.92,8);let c=document.createElement('canvas');c.width=512;c.height=128;let a=c.getContext('2d');a.fillStyle='#1c3931';a.fillRect(0,0,512,128);a.strokeStyle='#d5bd83';a.lineWidth=5;a.strokeRect(5,5,502,118);a.fillStyle='#f2ddad';a.font='bold 48px Georgia';a.textAlign='center';a.fillText('FROSTHAVEN',256,79);let t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;box(p,5.1,1.25,.12,mat(0xffffff,.7,0,{map:t}),0,h*.82,d/2+.12)}
 // Icicles collect beneath both overhanging eaves.
 const icicles=[];
